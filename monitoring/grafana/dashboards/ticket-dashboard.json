@@ -1,0 +1,210 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "iteration": 162,
+  "links": [],
+  "panels": [
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": { "defaults": {}, "overrides": [] },
+      "gridPos": { "h": 6, "w": 12, "x": 0, "y": 0 },
+      "id": 2,
+      "options": { "legend": { "displayMode": "table", "placement": "bottom" } },
+      "targets": [
+        {
+          "expr": "sum(rate(http_server_requests_seconds_count[1m]))",
+          "format": "time_series",
+          "interval": "",
+          "legendFormat": "RPS",
+          "refId": "A"
+        }
+      ],
+      "title": "HTTP Throughput — RPS",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "fieldConfig": { "defaults": {}, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "id": 3,
+      "options": { "tooltip": { "mode": "single" } },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.50, sum(rate(http_server_requests_seconds_bucket[1m])) by (le))",
+          "legendFormat": "p50",
+          "refId": "A"
+        },
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(http_server_requests_seconds_bucket[1m])) by (le))",
+          "legendFormat": "p95",
+          "refId": "B"
+        },
+        {
+          "expr": "histogram_quantile(0.99, sum(rate(http_server_requests_seconds_bucket[1m])) by (le))",
+          "legendFormat": "p99",
+          "refId": "C"
+        }
+      ],
+      "title": "HTTP Latency (s) — p50 / p95 / p99",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 8 },
+      "id": 4,
+      "targets": [
+        {
+          "expr": "sum(tickets_purchased_success_total) by (instance)",
+          "legendFormat": "success",
+          "refId": "A"
+        },
+        {
+          "expr": "sum(tickets_purchased_fail_total) by (instance)",
+          "legendFormat": "fail",
+          "refId": "B"
+        }
+      ],
+      "title": "Purchase Counters (total)",
+      "type": "timeseries",
+      "options": { "legend": { "displayMode": "list" } }
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 6, "w": 6, "x": 6, "y": 8 },
+      "id": 5,
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(tickets_lock_acquire_time_seconds_bucket[1m])) by (le))",
+          "legendFormat": "lock acquire p95 (s)",
+          "refId": "A"
+        },
+        {
+          "expr": "sum(rate(tickets_lock_acquire_time_seconds_count[1m]))",
+          "legendFormat": "lock acquires/sec",
+          "refId": "B"
+        }
+      ],
+      "title": "Lock Acquire Time (seconds) & Rate",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 6, "w": 12, "x": 12, "y": 8 },
+      "id": 6,
+      "targets": [
+        {
+          "expr": "rate(db_query_seconds_sum[1m]) / rate(db_query_seconds_count[1m])",
+          "legendFormat": "avg db query (s)",
+          "refId": "A"
+        },
+        {
+          "expr": "sum(rate(db_query_seconds_count[1m]))",
+          "legendFormat": "db queries/sec",
+          "refId": "B"
+        }
+      ],
+      "title": "DB Average Query Latency & QPS",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 14 },
+      "id": 7,
+      "targets": [
+        {
+          "expr": "max(hikaricp_connections_max)",
+          "legendFormat": "max",
+          "refId": "A"
+        },
+        {
+          "expr": "max(hikaricp_connections_active)",
+          "legendFormat": "active",
+          "refId": "B"
+        },
+        {
+          "expr": "max(hikaricp_connections_pending)",
+          "legendFormat": "pending",
+          "refId": "C"
+        }
+      ],
+      "title": "HikariCP Pool (connections)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 6, "w": 6, "x": 6, "y": 14 },
+      "id": 8,
+      "targets": [
+        {
+          "expr": "sum(redis_instance_info) by (instance)",
+          "legendFormat": "redis up (info)",
+          "refId": "A"
+        },
+        {
+          "expr": "sum(redis_connected_clients) by (instance)",
+          "legendFormat": "connected_clients",
+          "refId": "B"
+        },
+        {
+          "expr": "sum(redis_memory_used_bytes) by (instance)",
+          "legendFormat": "memory_used_bytes",
+          "refId": "C"
+        }
+      ],
+      "title": "Redis: Clients & Memory",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 6, "w": 12, "x": 12, "y": 14 },
+      "id": 9,
+      "targets": [
+        {
+          "expr": "sum(jvm_memory_used_bytes{area=\"heap\"}) by (instance)",
+          "legendFormat": "heap used",
+          "refId": "A"
+        },
+        {
+          "expr": "sum(jvm_memory_max_bytes{area=\"heap\"}) by (instance)",
+          "legendFormat": "heap max",
+          "refId": "B"
+        }
+      ],
+      "title": "JVM Heap (used / max)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 4, "w": 24, "x": 0, "y": 20 },
+      "id": 10,
+      "options": { "showThresholdLabels": false, "showThresholdMarkers": true },
+      "targets": [
+        {
+          "expr": "sum(rate(http_server_requests_seconds_count[1m]))",
+          "legendFormat": "total_rps",
+          "refId": "A"
+        }
+      ],
+      "title": "Overview — RPS (single stat timeseries)",
+      "type": "timeseries"
+    }
+  ],
+  "schemaVersion": 32,
+  "style": "dark",
+  "tags": ["ticket", "locks", "db"],
+  "templating": { "list": [] },
+  "time": { "from": "now-15m", "to": "now" },
+  "timepicker": { "refresh_intervals": ["5s", "10s", "30s", "1m", "5m", "15m"], "time_options": ["5m", "15m", "1h", "6h", "12h", "24h", "7d", "30d"] },
+  "timezone": "browser",
+  "title": "Ticket Service — Throughput / Locks / DB",
+  "uid": "ticket-service-locks-db",
+  "version": 1
+}
